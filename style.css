@@ -1,0 +1,233 @@
+body{
+    background-color: #020f24;
+    color: aliceblue;
+    cursor:default;
+}
+
+header{
+    display: flex;
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background-color: rgba(2, 15, 36, 0.6);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px 0 rgba(0, 0, 0, 0.5);
+}
+
+header a{
+    color: #64ffda;
+    text-decoration: none;
+    font-size: 25px;
+    padding: 10px;
+    transition: all ease-in-out 0.30s;
+}
+
+header a:hover{
+    color: aliceblue;
+}
+
+header nav ul{
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+header nav a{
+    color: azure;
+    text-decoration: none;
+}
+
+header nav a:hover{
+    color: #64ffda
+}
+
+main{
+    padding-top: 50px;
+}
+
+#hero{
+    text-align: center;
+    padding: 100px 40px;
+    font-size: 48px;
+}
+
+#hero a{
+    color: #94a3b8;
+    text-decoration: none;
+    display: inline-block;
+    border: solid aliceblue 3px;
+    border-radius: 6px;
+    color: white;
+    padding: 12px 30px;
+    transition: all ease 0.75s;
+}
+
+#hero a:hover{
+    color: #020f24;
+    background-color: #64ffda;
+}
+
+#hero p::first-letter{
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+#hero h2::before{
+    content: "// ";
+    color: #64ffda;
+}
+
+#hero h2::after{
+    content: " _";
+    color: #64ffda;
+}
+
+#about{
+    max-width: 750px;
+    text-align: left;
+    margin: 0 auto;
+    border-left: 2px solid #64ffda;
+    padding: 80px 40px;
+}
+
+#about h2::before{
+    content: "// ";
+    color: #64ffda;
+}
+
+#projects{
+    padding: 80px 40px;
+    overflow: hidden;
+}
+
+.project-space{
+    display: flex;
+    gap: 20px;
+    animation: scroll 15s linear infinite;
+}
+
+.project-space:hover{
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    from{
+        transform: translateX(0);
+    }
+    to{
+        transform: translateX(-50%);
+    }
+}
+
+#projects h2::before{
+    content: "// ";
+    color: #64ffda;
+}
+
+.project-space article{
+    width: 350px;
+    flex-shrink: 0;
+    background-color: #0f223e;
+    border: 1px solid rgba(100, 255, 218, 0.15);
+    border-radius: 25px;
+    padding: 25px;
+    padding-top: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-space article:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(100, 255, 218, 0.5);
+}
+
+.project-space a{
+    color: inherit;
+    text-decoration: none;
+    display: block;
+}
+
+#skills{
+    padding: 40px;
+}
+
+#skills h2::before{
+    content: "// ";
+    color: #64ffda;
+}
+
+#skills ul{
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#skills ul li{
+    border: solid #94a3b8 2px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+    padding: 6px 16px;
+    transition: all ease 0.3s;
+    cursor: default;
+}
+
+#skills ul li:hover{
+    background-color: #64ffda;
+    color: black;
+    transform: translateY(-5px);
+    box-shadow: 0 0 10px rgba(100, 255, 218, 1.0);
+}
+
+#contact{
+    padding: 15px;
+    padding-bottom: 35px;
+    max-width: 750px;
+    margin: 0 auto;
+    border: solid #94a3b8 1px;
+    border-radius: 20px;
+}
+
+#contact h2::before{
+    content: "// ";
+    color: #64ffda;
+}
+
+#contact form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#contact input, #contact textarea{
+    background-color: #0f223e;
+    border: solid #94a3b8 2px;
+    border-radius: 5px;
+    color: aliceblue;
+    padding: 10px 15px;
+}
+
+#contact input:focus, #contact textarea:focus{
+    outline: none;
+    border-color: #94a3b8;
+    box-shadow: 0 0 10px rgba(100, 255, 218, 1.0);
+}
+
+#contact button {
+    padding: 12px 30px;
+    border-radius: 6px;
+    border: solid aliceblue 2px;
+    background-color: transparent;
+    color: aliceblue;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#contact button:hover {
+    background-color: #64ffda;
+    border-color: #64ffda;
+    color: #020f24;
+}
