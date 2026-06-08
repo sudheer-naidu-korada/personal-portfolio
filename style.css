@@ -40,8 +40,13 @@ header nav a{
     text-decoration: none;
 }
 
+header nav a.active{
+    color: #64ffda;
+    font-size: larger;
+}
+
 header nav a:hover{
-    color: #64ffda
+    color: #64ffda;
 }
 
 main{
@@ -230,4 +235,11 @@ main{
     background-color: #64ffda;
     border-color: #64ffda;
     color: #020f24;
+}
+
+#contact input.incorrect, #contact textarea.incorrect {
+    outline: none;
+    border-color: #94a3b8;
+    box-shadow: 0 0 10px 3px rgb(255, 0, 0);
+    color: rgb(255, 0, 0);
 }
