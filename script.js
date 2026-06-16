@@ -1,5 +1,5 @@
 // A Feature that enables the user to click a link on the navbar to smoothly navigate to the desired section
-sectionLinks = document.querySelectorAll("nav a");
+const sectionLinks = document.querySelectorAll("nav a");
 sectionLinks.forEach(sectionLink => {
     sectionLink.addEventListener("click", (event)=>{
         event.preventDefault();
@@ -9,7 +9,7 @@ sectionLinks.forEach(sectionLink => {
 });
 
 // A Feature that highlights the navigation bar when the section is active/opened on the window
-sections = document.querySelectorAll("#about, #projects, #skills, #contact");
+const sections = document.querySelectorAll("#about, #projects, #skills, #contact");
 window.addEventListener("scroll", ()=>{
     document.querySelectorAll("nav a").forEach(link => {
         link.classList.remove("active");
@@ -35,25 +35,56 @@ const myInterval = setInterval(()=>{
 },100);
 
 // A Feature that enables the form submission and validation and displays either a success message or the alternative
-document.querySelector("form").addEventListener("submit", (event)=>{
-    event.preventDefault();
-    const name = document.querySelector("#name").value;
-    const email = document.querySelector("#email").value;
-    const message = document.querySelector("#message").value;
-    document.querySelectorAll("#name, #email, #message").forEach(element => element.classList.remove("incorrect"));
+emailjs.init({
+  publicKey: "B96ZljF78JtzlYdc7",
+});
 
-    if(name.trim() != "" && email.includes("@") && message.trim() != ""){
-        document.querySelector("#form-submission").textContent = "Got the message! We will reach you soon!!!";
-    } else {
-        document.querySelector("#form-submission").textContent = "Please check all the contents again...";
-        if(name.trim() == ""){
-            document.querySelector("#name").classList.add("incorrect");
-        }
-        if(!email.includes("@")){
-            document.querySelector("#email").classList.add("incorrect");
-        }
-        if(message.trim() == ""){
-            document.querySelector("#message").classList.add("incorrect");
-        }
+document.getElementById("form").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.querySelector("#name");
+  const email = document.querySelector("#email");
+  const message = document.querySelector("#message");
+  const output = document.querySelector("#form-submission");
+
+  // Remove old error styles
+  [name, email, message].forEach(input => {
+    input.classList.remove("incorrect");
+  });
+
+  let valid = true;
+
+  if (name.value.trim() === "") {
+    name.classList.add("incorrect");
+    valid = false;
+  }
+
+  if (!email.checkValidity()) {
+  email.classList.add("incorrect");
+  valid = false;
     }
+
+  if (message.value.trim() === "") {
+    message.classList.add("incorrect");
+    valid = false;
+  }
+
+  if (!valid) {
+    output.textContent = "Please check all the fields again.";
+    return;
+  }
+
+  emailjs.sendForm(
+    "service_mwod1lm",
+    "template_2hwrp1s",
+    this
+  )
+  .then(() => {
+    output.textContent = "Message sent successfully!";
+    this.reset();
+  })
+  .catch(error => {
+    console.error("EmailJS Error:", error);
+    output.textContent = "Failed to send message. Please try again later.";
+  });
 });
